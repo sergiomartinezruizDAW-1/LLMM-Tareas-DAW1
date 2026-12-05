@@ -1,22 +1,52 @@
+/* ---------- General ---------- */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background-color: #f3f7f5;
   color: #1f2933;
+  line-height: 1.5;
 }
 
+/* ---------- Cabecera ---------- */
 .Tit {
   display: flex;
   justify-content: space-between;
   background-color: #04a56f;
   color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .Tit h1 {
   margin: 0;
+  margin-right: auto; /* empuja el botón de modo y el menú hacia la derecha */
   padding: 15px 20px;
+  font-size: 26px;
 }
 
+/* Botón de modo oscuro: es el único botón que está directamente dentro de la cabecera */
+.Tit > button {
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 15px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: #036b4a;
+  background-image: url("../IMG/sol.svg"); /* modo claro: sol */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 26px 26px;
+  font-size: 0; /* esconde el texto, pero los lectores de pantalla lo siguen leyendo */
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.Tit > button:hover {
+  background-color: #024d35;
+  transform: rotate(20deg);
+}
+
+/* ---------- Menú desplegable ---------- */
 .menu {
   position: relative;
   display: flex;
@@ -29,6 +59,7 @@ body {
   border: none;
   cursor: pointer;
   font-size: 16px;
+  transition: background-color 0.3s;
 }
 
 .menu-boton:hover {
@@ -45,6 +76,8 @@ body {
   padding: 0;
   list-style: none;
   background-color: white;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden; /* para que los bordes redondeados recorten los enlaces */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   z-index: 10;
 }
@@ -54,11 +87,13 @@ body {
   padding: 12px 16px;
   color: #1f2933;
   text-decoration: none;
+  border-left: 4px solid transparent;
 }
 
 .menu-lista a:hover {
   background-color: #e6f6ef;
   color: #036b4a;
+  border-left: 4px solid #04a56f;
 }
 
 .menu:hover .menu-lista,
@@ -66,31 +101,66 @@ body {
   display: block;
 }
 
+/* ---------- Pie de página ---------- */
+.footer {
+  background-color: #04a56f;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ---------- Contenido principal ---------- */
 main {
   max-width: 1000px;
   margin: 20px auto;
-  padding: 20px;
+  padding: 20px 30px;
   background-color: white;
   border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 main h1 {
   color: #036b4a;
 }
 
+main h1,
+.instrucciones {
+  text-align: center;
+}
+
+/* ---------- Juego ---------- */
+.opciones {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
 .opciones button {
   padding: 15px 30px;
   font-size: 18px;
+  text-transform: capitalize;
   background-color: #e6f6ef;
   color: #036b4a;
   border: 2px solid #04a56f;
   border-radius: 10px;
   cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
 .opciones button:hover {
   background-color: #04a56f;
   color: white;
+  transform: translateY(-3px); /* el botón sube un poco */
+}
+
+#marcador {
+  font-weight: bold;
 }
 
 #ganadas {
@@ -110,6 +180,12 @@ main h1 {
   border-left: 6px solid #04a56f;
   border-radius: 10px;
   padding: 15px;
+  margin-top: 20px;
+}
+
+#resultado h2 {
+  margin-top: 0;
+  text-transform: capitalize;
 }
 
 #mensaje {
@@ -117,13 +193,20 @@ main h1 {
   font-weight: bold;
 }
 
-.footer {
-  background-color: #04a56f;
-  color: white;
-  text-align: center;
-  padding: 15px;
-}
+/* ---------- Pantallas pequeñas (móvil) ---------- */
+@media (max-width: 600px) {
+  .Tit h1 {
+    font-size: 20px;
+    padding: 12px;
+  }
 
-.footer p {
-  margin: 0;
+  main {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .opciones button {
+    padding: 12px 15px;
+    font-size: 16px;
+  }
 }
