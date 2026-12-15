@@ -15,3 +15,16 @@
     background-color: #0d9a8c;
     border: 2px solid blue;
 }
+
+header h2 {
+    color: red;
+}
+
+.subrayado {
+    text-decoration: underline;
+}
+
+main img {
+    width: 300px;
+    height: 200px;
+}
